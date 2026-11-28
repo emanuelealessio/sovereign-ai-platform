@@ -27,6 +27,7 @@ spec:
         runAsNonRoot: true
         runAsUser: 10001                    # l'immagine di llama.cpp parte come root
         runAsGroup: 10001
+        fsGroup: 10001                      # gruppo dei volumi gestiti (Secret, emptyDir): rende leggibile la chiave
         seccompProfile:
           type: RuntimeDefault
       containers:
