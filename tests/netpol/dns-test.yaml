@@ -1,0 +1,22 @@
+# Pod di test per verificare la NetworkPolicy default-deny.
+# Non è dell'app: sta fuori dalle cartelle osservate da ArgoCD.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dns-test
+  namespace: inference
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65534            # nobody: busybox altrimenti parte come root (UID 0)
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: dns-test
+      image: busybox:1.36
+      command: ["nslookup", "kubernetes.default"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
