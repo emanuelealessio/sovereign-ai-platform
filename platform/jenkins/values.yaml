@@ -1,0 +1,22 @@
+# Valori Jenkins per sovereign-ai-platform.
+# Solo le differenze dal default del chart; riferimento: helm show values jenkinsci/jenkins
+
+controller:
+  testEnabled: false   # i test Helm violano PSA restricted e non servono con ArgoCD
+  resources:
+    limits:
+      memory: "1024Mi"             
+  installLatestPlugins: false
+
+agent:
+  namespace: ci-agents
+  useDefaultServiceAccount: false  
+  serviceAccount: deployer                 
+  restrictedPssSecurityContext: false  
+
+serviceAccount:
+  create: false                        
+  name: jenkins                       
+
+rbac:
+  create: false                        
