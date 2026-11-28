@@ -113,3 +113,37 @@ resource "kubernetes_role_binding_v1" "jenkins_agent_manager" {
     namespace = kubernetes_namespace.jenkins.metadata[0].name
   }
 }
+# Permessi del controller nel proprio namespace:
+# il sidecar config-reload legge le ConfigMap JCasC per ricaricare la configurazione
+resource "kubernetes_role_v1" "casc_reader" {
+  metadata {
+    name      = "casc-reader"
+    namespace = kubernetes_namespace.jenkins.metadata[0].name
+  }
+
+  rule {
+    api_groups = [""]
+    resources  = ["configmaps"]
+    verbs      = ["get", "list", "watch"]
+  }
+}
+
+# Lega il controller ai permessi di lettura della configurazione in "jenkins"
+resource "kubernetes_role_binding_v1" "jenkins_casc_reader" {
+  metadata {
+    name      = "jenkins-casc-reader"
+    namespace = kubernetes_namespace.jenkins.metadata[0].name
+  }
+
+  role_ref {
+    api_group = "rbac.authorization.k8s.io"
+    kind      = "Role"
+    name      = kubernetes_role_v1.casc_reader.metadata[0].name
+  }
+
+  subject {
+    kind      = "ServiceAccount"
+    name      = kubernetes_service_account_v1.jenkins.metadata[0].name
+    namespace = kubernetes_namespace.jenkins.metadata[0].name
+  }
+}
