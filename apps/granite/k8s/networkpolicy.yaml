@@ -1,0 +1,21 @@
+# Regola dell'app: si somma al default-deny di piattaforma (Terraform), non lo sostituisce.
+# Ingresso consentito solo dal namespace platform, solo sulla porta del server.
+# Nessuna regola di egress: il modello non deve poter uscire.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: granite-allow-from-platform
+  namespace: inference
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: granite
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: platform
+      ports:
+        - protocol: TCP
+          port: 8080

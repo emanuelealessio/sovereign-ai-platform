@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: granite
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/emanuelealessio/sovereign-ai-platform.git
+    targetRevision: main
+    path: apps/granite/k8s          # solo i manifest, non il file di esempio del Secret
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: inference            # namespace creato da Terraform: niente CreateNamespace
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

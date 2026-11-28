@@ -1,0 +1,20 @@
+# Parametri di llama-server, letti come variabili d'ambiente (prefisso LLAMA_ARG_).
+# Cambiare un valore qui + push = ArgoCD aggiorna la ConfigMap; il pod va riavviato
+# (le variabili d'ambiente si leggono solo all'avvio).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: granite-config
+  namespace: inference
+  labels:
+    app.kubernetes.io/name: granite
+data:
+  LLAMA_ARG_MODEL: /models/model.gguf          # file dentro l'immagine OCI dei pesi
+  LLAMA_ARG_HOST: "0.0.0.0"                    # default 127.0.0.1: il Service non lo raggiungerebbe
+  LLAMA_ARG_PORT: "8080"                       # esplicito: il default cambia tra versioni
+  LLAMA_ARG_CTX_SIZE: "4096"                   # contesto: determina la KV cache (~256 MiB qui)
+  LLAMA_ARG_N_PARALLEL: "1"                    # richieste in parallelo: dividono il contesto
+  LLAMA_ARG_THREADS: "2"                       # core fisici (i5-6200U: 2)
+  LLAMA_ARG_ENDPOINT_METRICS: "true"           # /metrics in formato Prometheus, per dopo
+  LLAMA_ARG_UI: "false"                        # niente interfaccia web: meno superficie d'attacco
+  LLAMA_ARG_API_KEY_FILE: /etc/llm-secrets/api-key   # la chiave arriva da un file, non da env
