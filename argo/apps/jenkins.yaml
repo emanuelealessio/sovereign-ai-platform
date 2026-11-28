@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jenkins
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # Sorgente 1: il chart ufficiale di Jenkins
+    - repoURL: https://charts.jenkins.io
+      chart: jenkins
+      targetRevision: 5.14.1
+      helm:
+        valueFiles:
+          - $values/platform/jenkins/values.yaml
+    # Sorgente 2: il nostro repo, solo per fornire il file di valori
+    - repoURL: https://github.com/emanuelealessio/sovereign-ai-platform.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jenkins
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
