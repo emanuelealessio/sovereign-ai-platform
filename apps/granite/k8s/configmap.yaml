@@ -16,5 +16,5 @@ data:
   LLAMA_ARG_N_PARALLEL: "1"                    # richieste in parallelo: dividono il contesto
   LLAMA_ARG_THREADS: "2"                       # core fisici (i5-6200U: 2)
   LLAMA_ARG_ENDPOINT_METRICS: "true"           # /metrics in formato Prometheus, per dopo
-  LLAMA_ARG_UI: "false"                        # niente interfaccia web: meno superficie d'attacco
+  LLAMA_ARG_UI: "true"                         # UI web: chat salvate nel browser, raggiungibile solo via port-forward
   LLAMA_ARG_API_KEY_FILE: /etc/llm-secrets/api-key   # la chiave arriva da un file, non da env

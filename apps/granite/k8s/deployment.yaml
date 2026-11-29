@@ -16,6 +16,8 @@ spec:
       app.kubernetes.io/name: granite
   template:
     metadata:
+      annotations:
+        config-revision: "2"   # aumentare a ogni modifica di granite-config
       labels:
         app.kubernetes.io/name: granite
     spec:
