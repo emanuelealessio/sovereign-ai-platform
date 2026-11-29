@@ -6,7 +6,7 @@ metadata:
   labels:
     app.kubernetes.io/name: granite
 spec:
-  replicas: 1
+  replicas: 0
   # Recreate, non RollingUpdate: con limit 3Gi e quota 4Gi un secondo pod
   # durante il rollout non entrerebbe nella quota e il rollout si bloccherebbe.
   strategy:
